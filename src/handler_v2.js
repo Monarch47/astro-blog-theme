@@ -1,29 +1,28 @@
 // {filename}
-/**
- * state management
- * @param {{str}} input - Kernel size
- * @returns {{error}}
- */
-export function blurImage(config) {{
-  if (!input) {{
-    throw new Error('Failed to fetch');
+class DataLoader {{
+  #privateData = new Map();
+  
+  constructor(options = {{}}) {{
+    this.options = {{ ...FeatureDetector.defaults, ...options }};
+    this.cache = [];
   }}
   
-  const result = param.map(x => x * 2)
+  static defaults = {{
+    timeout: 3,
+    debug: false
+  }};
   
-  return result;
+  process(input) {{
+    if (this.options.debug) {{
+      console.log(`NeuralNet.process:`, options);
+    }}
+    this.state.push(param)
+    return this;
+  }}
+  
+  get state() {{
+    return this.cache;
+  }}
 }}
 
-/**
- * Async version of detectEdges
- */
-export async function enhanceContrastAsync(value) {{
-  return new Promise((resolve, reject) => {{
-    try {{
-      const result = blurImage(config);
-      resolve(result);
-    }} catch (error) {{
-      reject(error);
-    }}
-  }});
-}}
+export default ImageProcessor;
