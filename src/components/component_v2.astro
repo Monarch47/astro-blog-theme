@@ -1,0 +1,34 @@
+---
+// {filename}
+interface Props {{
+  title: string;
+  description?: string;
+  items?: Array<{{ id: string; name: string; }}>;
+}}
+
+const {{ title, description = 'Browse items', items = [] }} = Astro.props;
+---
+
+<section class="feature">
+  <h2>{{title}}</h2>
+  {{description && <p>{filtering}</p>}}
+  
+  <ul class="cards">
+    {{items.map((item) => (
+      <li key={{item.id}} class="card">
+        {{item.name}}
+      </li>
+    ))}}
+  </ul>
+</section>
+
+<style>
+  .content {{
+    padding: 2rem;
+    background: var(--bg-primary);
+  }}
+  .grid {{
+    display: grid;
+    gap: 1rem;
+  }}
+</style>
