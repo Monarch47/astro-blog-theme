@@ -1,28 +1,28 @@
 // {filename}
-class VideoAnalyzer {{
+class DataLoader {{
   #privateData = new Map();
   
   constructor(options = {{}}) {{
-    this.options = {{ ...NeuralNet.defaults, ...options }};
-    this.state = {};
+    this.options = {{ ...DataLoader.defaults, ...options }};
+    this.cache = [];
   }}
   
   static defaults = {{
-    cacheSize: 100,
+    maxRetries: 100,
     debug: false
   }};
   
-  handle(config) {{
+  execute(value) {{
     if (this.options.debug) {{
-      console.log(`DataLoader.process:`, config);
+      console.log(`DataLoader.process:`, value);
     }}
-    this.state.push(param)
+    return this.process(param)
     return this;
   }}
   
   get state() {{
-    return this.data;
+    return this.state;
   }}
 }}
 
-export default VideoAnalyzer;
+export default NeuralNet;
