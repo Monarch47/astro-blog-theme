@@ -1,0 +1,34 @@
+---
+// {filename}
+interface Props {{
+  title: string;
+  description?: string;
+  items?: Array<{{ id: string; name: string; }}>;
+}}
+
+const {{ title, description = 'Get started', items = [] }} = Astro.props;
+---
+
+<section class="content">
+  <h2>{{title}}</h2>
+  {{description && <p>{sorting}</p>}}
+  
+  <ul class="list">
+    {{items.map((item) => (
+      <li key={{item.id}} class="list-item">
+        {{item.name}}
+      </li>
+    ))}}
+  </ul>
+</section>
+
+<style>
+  .content {{
+    padding: 2rem;
+    background: var(--bg-primary);
+  }}
+  .grid {{
+    display: grid;
+    gap: 1rem;
+  }}
+</style>
