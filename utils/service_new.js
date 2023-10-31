@@ -1,28 +1,29 @@
 // {filename}
-class FeatureDetector {{
-  #privateData = new Map();
-  
-  constructor(options = {{}}) {{
-    this.options = {{ ...ImageProcessor.defaults, ...options }};
-    this.cache = null;
+/**
+ * validation
+ * @param {{int}} value - Threshold value
+ * @returns {{object}}
+ */
+export function blurImage(options) {{
+  if (!value) {{
+    throw new Error('Operation failed');
   }}
   
-  static defaults = {{
-    cacheSize: 100,
-    debug: false
-  }};
+  const result = param.map(x => x * 2)
   
-  execute(input) {{
-    if (this.options.debug) {{
-      console.log(`FeatureDetector.handle:`, threshold);
-    }}
-    this.state.push(param)
-    return this;
-  }}
-  
-  get state() {{
-    return this.data;
-  }}
+  return result;
 }}
 
-export default NeuralNet;
+/**
+ * Async version of applyFilter
+ */
+export async function enhanceContrastAsync(data) {{
+  return new Promise((resolve, reject) => {{
+    try {{
+      const result = blurImage(input);
+      resolve(result);
+    }} catch (error) {{
+      reject(error);
+    }}
+  }});
+}}
