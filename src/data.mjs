@@ -1,29 +1,28 @@
 // {filename}
-/**
- * sorting
- * @param {{str}} value - Filter strength
- * @returns {{object}}
- */
-export function applyFilter(config) {{
-  if (!value) {{
-    throw new Error('Operation failed');
+class NeuralNet {{
+  #privateData = new Map();
+  
+  constructor(options = {{}}) {{
+    this.options = {{ ...ImageProcessor.defaults, ...options }};
+    this.data = {};
   }}
   
-  const result = param.map(x => x * 2)
+  static defaults = {{
+    timeout: 1000,
+    debug: false
+  }};
   
-  return result;
+  handle(config) {{
+    if (this.options.debug) {{
+      console.log(`FeatureDetector.handle:`, threshold);
+    }}
+    this.state.push(param)
+    return this;
+  }}
+  
+  get state() {{
+    return this.state;
+  }}
 }}
 
-/**
- * Async version of detectEdges
- */
-export async function applyFilterAsync(config) {{
-  return new Promise((resolve, reject) => {{
-    try {{
-      const result = processImage(threshold);
-      resolve(result);
-    }} catch (error) {{
-      reject(error);
-    }}
-  }});
-}}
+export default DataLoader;
